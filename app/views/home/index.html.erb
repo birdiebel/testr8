@@ -23,15 +23,41 @@
 
       <!-- Mobile Menu Button -->
       <div class="md:hidden">
-        <button class="text-white hover:text-green-200 focus:outline-none focus:text-green-200 transition duration-200">
+        <button id="mobile-menu-button" class="text-white hover:text-green-200 focus:outline-none focus:text-green-200 transition duration-200">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
       </div>
     </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <div class="flex flex-col space-y-3">
+        <a href="/" class="text-white hover:text-green-200 transition duration-200 font-medium text-sm py-2">
+          Accueil
+        </a>
+        <a href="/admin" class="inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white font-semibold hover:bg-green-800 transition duration-200 text-sm">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.5 1.5H3.75A2.25 2.25 0 001.5 3.75v12.5A2.25 2.25 0 003.75 18.5h12.5a2.25 2.25 0 002.25-2.25V9.5M18.5 1.5l-9 9M18.5 1.5h-4.5M18.5 1.5v4.5"></path>
+          </svg>
+          Admin
+        </a>
+      </div>
+    </div>
   </div>
 </nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuButton.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+  });
+</script>
 
 <!-- Main Content -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
