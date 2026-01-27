@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Build Active Admin assets
+
+set -e
+
+echo "Building Active Admin CSS..."
+bundle exec dartsass ./app/assets/stylesheets/active_admin.scss ./app/assets/builds/active_admin.css --load-path=./vendor/bundle/ruby/3.2.0/gems/activeadmin-3.4.0/app/assets/stylesheets
+
+echo "Copying Active Admin JavaScript..."
+cp ./vendor/bundle/ruby/3.2.0/gems/activeadmin-3.4.0/app/assets/javascripts/active_admin/base.js ./app/assets/builds/active_admin.js
+
+echo "Active Admin assets built successfully!"
